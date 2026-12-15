@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": [],
+    "rootDir": "src/standalone",
+    "outDir": "dist"
+  },
+  "include": ["src/standalone"],
+  "exclude": []
+}

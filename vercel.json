@@ -1,0 +1,18 @@
+{
+  "buildCommand": "npx --yes pnpm@11.25.0 --dir frontend install --frozen-lockfile && npx --yes pnpm@11.25.0 --dir frontend build",
+  "headers": [
+    {
+      "source": "/:file(sw\\.js|styles\\.css|preferences\\.js|manifest\\.webmanifest|offline\\.html)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" },
+        { "key": "CDN-Cache-Control", "value": "no-store" },
+        { "key": "Vercel-CDN-Cache-Control", "value": "no-store" }
+      ]
+    }
+  ],
+  "functions": {
+    "index.py": {
+      "includeFiles": "{backend/**,public/**,frontend/dist/**}"
+    }
+  }
+}

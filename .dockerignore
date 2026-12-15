@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!backend/
+!backend/*.py
+backend/test_*.py
+!backend/*.sql
+!backend/requirements.txt
+!frontend/
+!frontend/*.json
+!frontend/*.ts
+!frontend/*.html
+!frontend/*.yaml
+!frontend/src/
+!frontend/src/**
+!public/
+!public/**
