@@ -27,3 +27,4 @@ services:
       - ./database/qvorika.sql:/docker-entrypoint-initdb.d/10-qvorika.sql:ro
 volumes:
   qvorika-data:
+

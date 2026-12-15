@@ -48,10 +48,8 @@ function Application() {
   return <>
     <a className="skip" href="#main">{t('К содержанию')}</a>
     <div id="app">
-      <Suspense fallback={<main className="shell workspace" aria-busy="true" />}>
-        <Page />
-        <CookieNotice />
-      </Suspense>
+      <Suspense fallback={<main className="shell workspace" aria-busy="true" />}><Page /></Suspense>
+      <CookieNotice />
     </div>
     <div id="toast" role="status" aria-live="polite" />
   </>;

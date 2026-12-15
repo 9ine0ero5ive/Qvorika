@@ -802,9 +802,6 @@ body:has(.cookie-notice) { padding-bottom: 175px; }
 }
 @media (max-width: 460px) {
   .site-header:has(.header-actions) .header-tools { width: 100%; justify-content: space-between; }
-  .site-header-with-nav:has(.header-actions) .header-tools { width: auto; justify-content: flex-end; }
-  .site-header-with-nav .signup-link { display: none; }
-  .site-header-with-nav .header-actions .link-button { min-height: 44px; }
 }
 @media (max-width: 380px) {
   .site-header-with-nav .header-inner .brand { font-size: 1.22rem; }

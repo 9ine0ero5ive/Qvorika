@@ -1,10 +1,10 @@
 # Кворика
 
-Конструктор тестов и опросов. В комплекте исходники React, TypeScript, Vite и Tailwind CSS, сервер FastAPI и файл инициализации PostgreSQL с расширением pgvector.
+Конструктор тестов и опросов. В комплекте исходники React, TypeScript, Vite и Tailwind CSS, готовая сборка интерфейса, сервер FastAPI и файл инициализации PostgreSQL с расширением pgvector.
 
 ## Запуск на компьютере
 
-Откройте терминал в корне репозитория. При запущенном Docker Desktop выполните:
+Распакуйте ZIP и откройте терминал в папке `Qvorika`. При запущенном Docker Desktop выполните:
 
 ```powershell
 docker compose up --build
@@ -14,15 +14,20 @@ docker compose up --build
 
 ## Запуск с собственной PostgreSQL
 
-Нужны Node.js 24, pnpm 11.25.0, Python 3.12 и PostgreSQL с pgvector. Создайте выделенную пустую базу. Подставьте свою строку подключения в `DATABASE_URL` и выполните команды в PowerShell:
+Нужны Python 3.12 и PostgreSQL с pgvector. Создайте выделенную пустую базу. Подставьте свою строку подключения в `DATABASE_URL` и выполните команды в PowerShell:
 
 ```powershell
 $env:DATABASE_URL = 'postgresql://USER:PASSWORD@127.0.0.1:5432/qvorika'
 psql "$env:DATABASE_URL" -v ON_ERROR_STOP=1 -f database/qvorika.sql
-pnpm --dir frontend install --frozen-lockfile
-pnpm --dir frontend build
 python -m pip install -r requirements.txt
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+В комплект входит `frontend/dist`, поэтому для этого запуска Node.js не нужен. Если меняете исходники интерфейса, пересоберите его:
+
+```powershell
+pnpm --dir frontend install --frozen-lockfile
+pnpm --dir frontend build
 ```
 
 ## База и настройки
